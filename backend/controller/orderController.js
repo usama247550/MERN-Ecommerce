@@ -111,7 +111,7 @@ const orderStatusUpdate = catchAsyncError(async (req, res, next) => {
   await Promise.all(
     order.orderItems.map((item) => {
       return updateStock(item.product, item.quantity);
-    })
+    }),
   );
 
   order.orderStatus = req.body.status;

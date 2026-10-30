@@ -13,7 +13,7 @@ const register = catchAsyncError(async (req, res, next) => {
 
   if (userExist) {
     return next(
-      new handleError("user already register, please login to continue", 401)
+      new handleError("user already register, please login to continue", 401),
     );
   }
 
@@ -43,7 +43,7 @@ const login = catchAsyncError(async (req, res, next) => {
 
   if (!user) {
     return next(
-      new handleError("user not register, please register to continue", 401)
+      new handleError("user not register, please register to continue", 401),
     );
   }
 
@@ -57,11 +57,9 @@ const login = catchAsyncError(async (req, res, next) => {
 
 const logout = catchAsyncError(async (req, res, next) => {
   res.cookie("token", null, {
-    expire: new Date(Date.now(), {
-      httpOnly: true,
-    }),
-  });
-
+    expires: new Date(Date.now()),
+    httpOnly: true,
+  })
   res.status(200).json({
     success: true,
     message: "successfully logout",
@@ -139,7 +137,7 @@ const updatePassword = catchAsyncError(async (req, res, next) => {
 
   if (newPassword !== confirmPassword) {
     return next(
-      new handleError("confirm password  password is not match", 401)
+      new handleError("confirm password  password is not match", 401),
     );
   }
 
@@ -205,8 +203,8 @@ const resetPassword = catchAsyncError(async (req, res, next) => {
     return next(
       new handleError(
         "reset password token is not valid or has been expired",
-        400
-      )
+        400,
+      ),
     );
   }
   const { newPassword, confirmPassword } = req.body;
@@ -215,9 +213,9 @@ const resetPassword = catchAsyncError(async (req, res, next) => {
   }
 
   user.password = newPassword;
-  (user.resetPasswordToken = undefined),
+  ((user.resetPasswordToken = undefined),
     (user.resetPasswordExpire = undefined),
-    await user.save();
+    await user.save());
   sendToken(user, res, 200);
 });
 

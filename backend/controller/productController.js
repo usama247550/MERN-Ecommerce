@@ -24,6 +24,7 @@ const createProduct = catchAsyncError(async (req, res) => {
   }
   req.body.image = imageLink;
   req.body.user = req.user.id;
+
   const product = await Product.create(req.body);
   res.status(201).json({
     success: true,
@@ -169,7 +170,7 @@ const createReview = catchAsyncError(async (req, res, next) => {
   if (reviewExist) {
     product.reviews.forEach((review) => {
       if (review.user.toString() === req.user.id.toString()) {
-        (review.rating = rating), (review.comment = comment);
+        ((review.rating = rating), (review.comment = comment));
       }
     });
   } else {
@@ -227,7 +228,7 @@ const deleteReview = catchAsyncError(async (req, res, next) => {
     {
       new: true,
       runValidators: true,
-    }
+    },
   );
 
   res.status(200).json({
