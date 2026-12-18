@@ -55,7 +55,7 @@ const UserDashboard = ({ user }) => {
         </p>
       </div>
       {showOptions && (
-        <div className="animate-fade-in absolute right-0 top-full z-50 mt-2 min-w-[180px] overflow-hidden rounded-lg border border-border bg-text-primary py-1 shadow-[var(--shadow-dropdown)]">
+        <div className="animate-fade-in absolute right-0 top-full z-50 mt-2 min-w-[180px] overflow-hidden rounded-xl border border-white/10 bg-slate-900 py-1 shadow-2xl">
           {options.map((value, index) => (
             <button
               key={index}

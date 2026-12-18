@@ -29,9 +29,16 @@ const ProductSection = ({
                 {eyebrow}
               </span>
             )}
-            <h2 className="text-2xl font-bold text-text-primary sm:text-3xl lg:text-4xl">
+            <h2 className="text-2xl font-bold uppercase tracking-wide text-text-primary sm:text-3xl lg:text-4xl">
               {title}
             </h2>
+            {variant !== "compact" && (
+              <div className="mt-3 flex items-center gap-2">
+                <span className="h-[2px] w-8 rounded-full bg-primary-600" />
+                <span className="h-[3px] w-14 rounded-full bg-primary-600" />
+                <span className="h-[2px] w-8 rounded-full bg-primary-600" />
+              </div>
+            )}
             {description && (
               <p className="mt-2 max-w-xl text-sm text-text-secondary sm:text-base">
                 {description}
