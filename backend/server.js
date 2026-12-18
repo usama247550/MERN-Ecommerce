@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 
 // Load environment variables from config.env in development
-if (process.env.NODE_ENV !== "PRODUCTION") {
+if (process.env.NODE_ENV !== "production") {
   dotenv.config({ path: "config/config.env" });
 }
 
@@ -34,7 +34,7 @@ app.use(
   cors({
     origin: process.env.FRONTEND_URL || "http://localhost:5173",
     credentials: true,
-  })
+  }),
 );
 
 // Health check endpoint (no auth required, useful for monitoring)
@@ -66,7 +66,7 @@ app.use("/api/v1", paymentRouter);
 app.use(errorMiddleware);
 
 // Local development server only - NOT executed on Vercel
-if (process.env.NODE_ENV !== "PRODUCTION") {
+if (process.env.NODE_ENV !== "production") {
   const PORT = process.env.PORT || 8000;
   app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
